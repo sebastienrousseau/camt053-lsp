@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The copy also catches up with the canonical one: the release-workflow
   check accepts a published GitHub release as well as a tag push.
 
+### Security
+
+- `requirements/audit.in` and `build.in` floor `filelock >= 4.3.0` and
+  their locks carry 4.3.3 (they pinned 4.2.9), so none of the 30
+  filelock advisories published on 2026-12-04 (GHSA-jcf5-mpj4-xfg8 and
+  29 others, all fixed in 4.3.0) can resolve. Only filelock moved.
+
 ## [0.0.26] - 2026-11-09
 
 The camt053 suite's 0.0.26 release, core first. What the server
