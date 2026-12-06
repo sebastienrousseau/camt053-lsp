@@ -1,6 +1,6 @@
 # Build/publish tooling for the release "publish" + "sbom" jobs.
 # Every job that installs it runs on Python 3.12, so it is compiled for 3.12
-# (see the Makefile): filelock 4.2.1, the fix below, needs 3.11.
+# (see the Makefile): filelock 4.3.0, the fix below, needs 3.11.
 poetry
 twine
 # Transitive through poetry and twine; constrained so no advised version
@@ -14,9 +14,10 @@ urllib3>=2.8.0
 # leaves --prompt unescaped in PS1), fixed in 21.14.13.
 virtualenv>=21.15.6
 certifi>=2026.10.23
-# filelock <= 4.2.0: GHSA-9vhv-jxww-xfm5, GHSA-567q-5qvw-pf92 and
-# GHSA-v4x8-3wr5-3wq8, fixed in 4.2.1.
-filelock>=4.2.9
+# filelock < 4.3.0: GHSA-jcf5-mpj4-xfg8 and 29 other advisories published
+# 2026-12-04, all fixed in 4.3.0 (earlier: GHSA-9vhv-jxww-xfm5,
+# GHSA-567q-5qvw-pf92 and GHSA-v4x8-3wr5-3wq8, fixed in 4.2.1).
+filelock>=4.3.0
 # msgpack (through cachecontrol) <= 1.2.2: GHSA-j586-36cw-2gc2
 # (CVE-2026-114613), fixed in 1.2.3.
 msgpack>=1.2.4

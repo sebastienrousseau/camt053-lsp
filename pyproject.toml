@@ -49,7 +49,7 @@ build-backend = "poetry.core.masonry.api"
 # repository's formatter rewrite it would make the checksum
 # unsatisfiable everywhere. Excluded as any generated file would be.
 [tool.black]
-extend-exclude = "tests/test_suite_conformance\\.py"
+extend-exclude = "tests/test_suite_conformance.*\\.py"
 line-length = 79
 target-version = ['py311']
 
@@ -69,7 +69,7 @@ ignore = ["E501"]
 "__init__.py" = ["F401"]
 # Vendored and byte-pinned (see [tool.black]): its 3.10 tomli fallback
 # is fixed in the canonical copy, not here.
-"tests/test_suite_conformance.py" = ["UP036"]
+"tests/test_suite_conformance*.py" = ["UP036"]
 
 [tool.ruff.format]
 quote-style = "double"

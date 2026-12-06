@@ -6,10 +6,11 @@ pip-audit
 # urllib3 GHSA-vxq7-64xx-v4gw and GHSA-gh4c-6fx4-qh6g.
 pip>=26.2
 urllib3>=2.8.0
-# filelock (through cachecontrol) <= 4.2.0: GHSA-9vhv-jxww-xfm5,
-# GHSA-567q-5qvw-pf92 and GHSA-v4x8-3wr5-3wq8, fixed in 4.2.1, which
-# needs Python 3.11.
-filelock>=4.2.9
+# filelock (through cachecontrol) < 4.3.0: GHSA-jcf5-mpj4-xfg8 and 29
+# other advisories published 2026-12-04, all fixed in 4.3.0 (earlier:
+# GHSA-9vhv-jxww-xfm5, GHSA-567q-5qvw-pf92 and GHSA-v4x8-3wr5-3wq8,
+# fixed in 4.2.1), which needs Python 3.11.
+filelock>=4.3.0
 # msgpack (through cachecontrol) <= 1.2.2: GHSA-j586-36cw-2gc2
 # (CVE-2026-114613), fixed in 1.2.3.
 msgpack>=1.2.4
