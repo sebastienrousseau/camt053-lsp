@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   differently, so `compare()` in `scripts/check_complexity.py` is split
   in two to stay within the ceiling, and the baseline drops
   `code_actions`, now within it.
+- pip 26.3 in the audit tree (#139): `requirements/audit.in` floors
+  `pip >= 26.3` and `requirements/audit.txt` is recompiled with the
+  Makefile's command; only pip moved.
 
 ### Security
 
