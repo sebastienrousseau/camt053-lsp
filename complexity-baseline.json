@@ -7,7 +7,6 @@
     "cyclomatic": 12
   },
   "camt053_lsp/server.py::code_actions": {
-    "cognitive": 20,
     "cyclomatic": 13,
     "lines": 63
   },

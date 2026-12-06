@@ -12,8 +12,8 @@ twine
 urllib3>=2.8.0
 # virtualenv GHSA-cx6f-vjhg-g3cc (21.14.9 to 21.14.12: the bash activator
 # leaves --prompt unescaped in PS1), fixed in 21.14.13.
-virtualenv>=21.15.6
-certifi>=2026.10.23
+virtualenv>=21.15.14
+certifi>=2026.11.20
 # filelock < 4.3.0: GHSA-jcf5-mpj4-xfg8 and 29 other advisories published
 # 2026-12-04, all fixed in 4.3.0 (earlier: GHSA-9vhv-jxww-xfm5,
 # GHSA-567q-5qvw-pf92 and GHSA-v4x8-3wr5-3wq8, fixed in 4.2.1).

@@ -18,6 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ceilings, and a new check fails if either file goes missing.
 - The copy also catches up with the canonical one: the release-workflow
   check accepts a published GitHub release as well as a tag push.
+- Dependency updates folded from Dependabot (#128, #131, #137): ruff
+  0.17.6, packaging 26.4 and complexipy 9.0.0; certifi 2026.11.20 and
+  virtualenv 21.16.0 (both floored in `requirements/build.in`) and
+  poetry 2.5.2 in the build tree; and a new digest for the
+  ClusterFuzzLite base image. complexipy 9 scores cognitive complexity
+  differently, so `compare()` in `scripts/check_complexity.py` is split
+  in two to stay within the ceiling, and the baseline drops
+  `code_actions`, now within it.
 
 ### Security
 
