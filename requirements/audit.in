@@ -4,7 +4,7 @@
 pip-audit
 # Advisory floors (Dependabot alerts): pip GHSA-qwm4-qh6w-59xr,
 # urllib3 GHSA-vxq7-64xx-v4gw and GHSA-gh4c-6fx4-qh6g.
-pip>=26.2
+pip>=26.3
 urllib3>=2.8.0
 # filelock (through cachecontrol) < 4.3.0: GHSA-jcf5-mpj4-xfg8 and 29
 # other advisories published 2026-12-04, all fixed in 4.3.0 (earlier:
