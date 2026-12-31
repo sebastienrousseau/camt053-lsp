@@ -88,6 +88,10 @@ Check the install:
 camt053-lsp --version
 ```
 
+From a checkout, `make man` builds the manual page, and
+`make PREFIX=$HOME/.local install` installs it with a launcher, so that
+`man camt053-lsp` works without a network.
+
 ---
 
 ## Requirements

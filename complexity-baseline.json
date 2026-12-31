@@ -1,6 +1,6 @@
 {
   "camt053_lsp/server.py": {
-    "file_lines": 775
+    "file_lines": 757
   },
   "camt053_lsp/server.py::_record_line_offsets": {
     "cognitive": 20,
