@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `--stdio`. Many language clients always pass it, vscode-languageclient
+  among them, and the server ended with "unrecognized arguments". It
+  names what the server does anyway: speak LSP over stdio.
+- The wheel and the source archive carry the manual page: `pip install` puts
+  `camt053-lsp(1)` into `share/man/man1` below the prefix. `make wheel-man`
+  stages the page in the data folder of the wheel format, `pyproject.toml`
+  includes it, and `make wheel-check`, run in CI and before a release, fails
+  when a wheel has no page.
 - A manual page, `camt053-lsp(1)`. `make man` generates it from the
   parser of the command line, with `scripts/gen_cli_docs.py`; what the
   parser does not know (exit status, examples) is in
@@ -27,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `camt053_lsp/_cli.py`; the options are the same.
 - Dependency updates folded from Dependabot (#156, #157): ruff 0.17.8;
   filelock 4.7.0, urllib3 2.8.1, virtualenv 21.19.0 and poetry 2.5.4 in
-  the audit and build trees; and a new digest for the ClusterFuzzLite
+  the audit and build trees; and the newest digest for the ClusterFuzzLite
   base image. `poetry.lock` no longer holds Poetry itself and what it
   needs: nothing in `pyproject.toml` asks for them.
 - The shared suite conformance file is split by theme into
