@@ -67,6 +67,12 @@ jobs:
       - name: Run tests
         run: python -m pytest tests/ -v --tb=short
 
+      # Installs into an empty folder; fails when a program has no manual
+      # page there or man says anything about it.
+      - name: Manual pages
+        if: matrix.python-version == '3.12'
+        run: make man-check MAN_PYTHON=python
+
       # Perf tests are deselected by default; this one asserts a ratio
       # (8x the input in under 20x the time), not a wall-clock threshold,
       # so it is stable across runners. The quadratic JSONC pass gave ~50.

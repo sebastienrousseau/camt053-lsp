@@ -70,7 +70,6 @@ glue that map those plain dicts to ``lsprotocol`` types.
 
 from __future__ import annotations
 
-import argparse
 import json
 import logging
 import sys
@@ -82,6 +81,7 @@ from lsprotocol import types as lsp
 from pygls.lsp.server import LanguageServer
 
 from . import __version__
+from ._cli import build_parser
 from ._jsonc import strip_jsonc as _strip_jsonc
 
 DEFAULT_MESSAGE_TYPE = "camt.053.001.14"
@@ -739,25 +739,7 @@ def main() -> None:
     Logs are written to ``stderr`` so they never corrupt the LSP stdio
     transport, which owns ``stdout``.
     """
-    parser = argparse.ArgumentParser(
-        prog="camt053-lsp",
-        description=(
-            "Language Server Protocol server for camt053 reversing-entry "
-            "data files. With no arguments, serves LSP over stdio."
-        ),
-    )
-    parser.add_argument(
-        "--version",
-        action="version",
-        version=f"camt053-lsp {__version__}",
-    )
-    parser.add_argument(
-        "--log-level",
-        choices=["DEBUG", "INFO", "WARNING", "ERROR"],
-        default="WARNING",
-        help="Set the logging level (default: WARNING). Logs go to stderr.",
-    )
-    args = parser.parse_args()
+    args = build_parser().parse_args()
     # ``force=True`` guarantees the level and the stderr stream are applied
     # even if an imported dependency already configured the root logger
     # (otherwise ``basicConfig`` would be a silent no-op). stderr is used
