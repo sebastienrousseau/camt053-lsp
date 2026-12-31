@@ -17,7 +17,7 @@ Set Theme "Catppuccin Mocha"
 Set TypingSpeed 35ms
 
 Hide
-Type "export PS1='$ ' && clear"
+Type "export PATH=$VIRTUAL_ENV/bin:$PATH PS1='$ ' && clear"
 Enter
 Show
 
