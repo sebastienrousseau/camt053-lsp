@@ -250,6 +250,7 @@ to `lsprotocol` types. Each diagnostic is
 | `--version` | Print the package version and exit. |
 | `--help` | Print usage and exit. |
 | `--log-level {DEBUG,INFO,WARNING,ERROR}` | Logging verbosity (default `WARNING`). |
+| `--stdio` | Speak LSP over stdio. This is the default; many editors pass it. |
 
 With no arguments the server speaks LSP over stdio. Logs go to stderr so
 they never corrupt the transport on stdout; raise the level when an editor

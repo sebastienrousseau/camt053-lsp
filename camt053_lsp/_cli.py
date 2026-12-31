@@ -33,4 +33,9 @@ def build_parser() -> argparse.ArgumentParser:
         default="WARNING",
         help="Set the logging level (default: WARNING). Logs go to stderr.",
     )
+    parser.add_argument(
+        "--stdio",
+        action="store_true",
+        help="Serve LSP over stdio. This is the default; many editors pass it.",
+    )
     return parser

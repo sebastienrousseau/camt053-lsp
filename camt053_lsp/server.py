@@ -732,12 +732,11 @@ def code_action(
 def main() -> None:
     """Run the server over stdio, or handle ``--version`` / ``--help``.
 
-    With no arguments the ``camt053-lsp`` language server runs over stdio.
-    ``--version`` prints the package version and ``--help`` prints usage;
-    both then exit without starting the server. ``--log-level`` configures
-    Python :mod:`logging` before the server starts (default ``WARNING``).
-    Logs are written to ``stderr`` so they never corrupt the LSP stdio
-    transport, which owns ``stdout``.
+    The server speaks LSP over stdio, with ``--stdio`` or without it: many
+    editors always pass that option. ``--version`` and ``--help`` print and
+    exit without starting the server. ``--log-level`` configures Python
+    :mod:`logging` before the server starts (default ``WARNING``). Logs go
+    to ``stderr``, so they never corrupt the transport on ``stdout``.
     """
     args = build_parser().parse_args()
     # ``force=True`` guarantees the level and the stderr stream are applied
