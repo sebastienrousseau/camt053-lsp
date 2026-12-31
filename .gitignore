@@ -36,3 +36,6 @@ tmp/
 .mypy_cache/
 .ruff_cache/
 camt053_lsp.egg-info/
+
+# Manual pages staged for the wheel (make wheel-man)
+/*.data/
